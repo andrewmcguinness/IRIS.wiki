@@ -1,0 +1,1 @@
+The IRIS SDK includes a Maven archetype that helps create mock responder projects.
