@@ -1,4 +1,4 @@
-# RIM _Resource Interaction Model_
+# Resource Interaction Model
 
 The Resource Interaction Model (RIM) language allows you to quickly and easily create REST APIs for use by humans and machines.
 
