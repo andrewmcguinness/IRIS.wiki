@@ -28,4 +28,44 @@ end
 
 # Overview
 
-The RIM language composes RESTful services in a manner very similar to a state machine or directional graph.  Resources are defined by name and all resources must be addressable from at least one other resource.  The REST Uniform Interface constraints, as defined by Roy Fielding, lend themselves to defining resources in this way as a valid REST resource should be _identification of resources; manipulation of resources through representations; self-descriptive messages; and, hypermedia as the engine of application state._ 
+The RIM language uses resources and transitions to define RESTful services; this manner of defining a service is very similar to a state machine or directional graph.  Resources are identified by name and all resources must be addressable from at least one other resource.  To create a RESTful service, as defined by Roy Fielding, resources must conform to four Uniform Interface constraints:  _identification of resources; manipulation of resources through representations; self-descriptive messages; and, hypermedia as the engine of application state_.  The RIM language ensures these constraints can be met at runtime by enforcing the resource naming, transition, metadata, and action semantics.
+
+
+## resource
+
+<pre>
+resource messages
+	collection Message
+	view { GETHelloMessage }
+end
+</pre>
+
+A **resource** MUST be given a unique name, it MUST provide a **view** _command_ or _workflow_, and it MUST  represent either an **item** or a **collection** of an _entity_.  
+
+To be considered valid, a RIM definition MUST define exactly one **initial** resource; all other resources MUST have at least one transition from other resource.
+
+
+## -> transition
+
+Single transition.
+
+
+## *-> transition
+
+For each item transition.
+
+
+## --> transition
+
+An auto transition.
+
+
+## event
+
+Define/describe the semantics of a transition to a resource.
+
+
+## command
+
+Define a command for use in an action, view, or workflow.
+
