@@ -40,22 +40,34 @@ resource messages
 end
 </pre>
 
-A **resource** MUST be given a unique name, it MUST provide a **view** _command_ or _workflow_, and it MUST  represent either an **item** or a **collection** of an _entity_.  
+A `resource` MUST be given a unique name, it MUST provide a `view` `command` or _workflow_, and it MUST  represent either an `item` or a `collection` of an _entity_.  
 
 To be considered valid, a RIM definition MUST define exactly one **initial** resource; all other resources MUST have at least one transition from other resource.
 
 
-## -> transition
+### view
+
+A `command` or _workflow_ that will be executed when a safe transition to a state is issued.
+
+
+### actions
+
+A list of `command` or _workflow_ that will be executed when an unsafe transition to a state is made.
+
+
+### Transitions
+
+**`->` transition**
 
 Single transition.
 
 
-## *-> transition
+**`*->` transition**
 
 For each item transition.
 
 
-## --> transition
+**`-->` transition**
 
 An auto transition.
 
