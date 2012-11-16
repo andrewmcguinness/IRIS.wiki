@@ -72,4 +72,4 @@ Define a command for use in an action, view, or workflow.
 
 # Grammar
 
-We have used XText to define the RIM grammar.  XText uses the EBNF notation to define domain specific languages, the XText grammar for the RIM language can be found here [RIMDsl.xtext](https://github.com/aphethean/IRIS/blob/master/interaction-dsl/com.temenos.interaction.rimdsl/src/com/temenos/interaction/rimdsl/RIMDsl.xtext)
+The RIM grammar in EBNF notation can be found here [RIMDsl.xtext](https://github.com/aphethean/IRIS/blob/master/interaction-dsl/com.temenos.interaction.rimdsl/src/com/temenos/interaction/rimdsl/RIMDsl.xtext).  This grammar when used with XText can provide an Eclipse based editor for the RIM language.
