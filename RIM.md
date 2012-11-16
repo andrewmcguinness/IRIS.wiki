@@ -69,3 +69,7 @@ Define/describe the semantics of a transition to a resource.
 
 Define a command for use in an action, view, or workflow.
 
+
+# Grammar
+
+We have used XText to define the RIM grammar.  XText uses the EBNF notation to define domain specific languages, the XText grammar for the RIM language can be found here [RIMDsl.xtext](https://github.com/aphethean/IRIS/blob/master/interaction-dsl/com.temenos.interaction.rimdsl/src/com/temenos/interaction/rimdsl/RIMDsl.xtext)
