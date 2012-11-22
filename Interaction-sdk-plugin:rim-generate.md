@@ -14,27 +14,25 @@ A Maven plugin that will generate the Java source from a [[RIM]].
 
 ## Example
 
-A simple example.
+A simple example that overrides the targetDirectory.
 
 <pre>
-
-<plugin>
-    <groupId>com.temenos.interaction</groupId>
-    <artifactId>interaction-sdk-plugin</artifactId>
-    <version>0.0.3-SNAPSHOT</version>
-    <executions>
-        <execution>
-            <phase>generate-sources</phase>
-            <goals>
-                <goal>rim-generate</goal>
-            </goals>
-        </execution>
-    </executions>
-    <configuration>
-        <!-- Override the default [targetDirectory] of ${project.build.directory}/src-gen -->
-        <targetDirectory>${basedir}/src-gen</targetDirectory> 
-        <rimSourceFile>${basedir}/src/main/rim/Simple.rim</rimSourceFile>
-    </configuration>
-</plugin>
-
+&lt;plugin&gt;
+    &lt;groupId&gt;com.temenos.interaction&lt;/groupId&gt;
+    &lt;artifactId&gt;interaction-sdk-plugin&lt;/artifactId&gt;
+    &lt;version&gt;0.0.3-SNAPSHOT&lt;/version&gt;
+    &lt;executions&gt;
+        &lt;execution&gt;
+            &lt;phase&gt;generate-sources&lt;/phase&gt;
+            &lt;goals&gt;
+                &lt;goal&gt;rim-generate&lt;/goal&gt;
+            &lt;/goals&gt;
+        &lt;/execution&gt;
+    &lt;/executions&gt;
+    &lt;configuration&gt;
+        &lt;!-- Override the default [targetDirectory] of ${project.build.directory}/src-gen --&gt;
+        &lt;targetDirectory&gt;${basedir}/src-gen&lt;/targetDirectory&gt; 
+        &lt;rimSourceFile&gt;${basedir}/src/main/rim/Simple.rim&lt;/rimSourceFile&gt;
+    &lt;/configuration&gt;
+&lt;/plugin&gt;
 </pre>
