@@ -34,6 +34,7 @@ The RIM language uses resources and transitions to define RESTful services; this
 
 ## resource
 
+The RIM language uses the `resource` nomenclature to define a container for an entity or multiple entities.  e.g. the example resource below represents a `collection` of _Message_ entities.
 <pre>
 resource messages
 	collection Message
@@ -43,7 +44,7 @@ end
 
 A `resource` MUST be given a unique name, it MUST provide a `view` `command` or _workflow_, and it MUST  represent either an `item` or a `collection` of an _entity_.  
 
-To be considered valid, a RIM definition MUST define exactly one **initial** resource; all other resources MUST have at least one transition from other resource.
+To be considered valid, a RIM definition MUST define exactly one **initial** resource; all other resources MUST have at least one transition from another resource.
 
 
 ### view
@@ -72,11 +73,40 @@ end
 A list of `command` or _workflow_ that will be executed when an unsafe transition to a state is made.
 
 
+### type
+
+A `resource` can define one of two [types](http://tools.ietf.org/html/rfc6573) of resource; they are either an `item` or a `collection` 
+
+**item**
+
+An individual.
+
+**collection**
+
+A collection of individuals.
+
+
 ### Transitions
+
+Transitions are mostly commonly represented as [links](http://tools.ietf.org/html/rfc5988) through a given [media type](http://tools.ietf.org/html/rfc4288).  They are the main way we provide state or context to our application interactions and they define how a User-Agent can interact with our service.
 
 **`->` transition**
 
 Single transition.
+
+<pre>
+initial resource root
+	item ROOT
+	actions { Noop }
+	path "/"
+	GET -> messages
+end
+
+resource messages
+	collection Message
+	view { GETHelloMessage }
+end
+</pre>
 
 
 **`*->` transition**
@@ -87,6 +117,25 @@ For each item transition.
 **`-->` transition**
 
 An auto transition.
+
+
+### Transition linkage
+
+A transition from one `resource` to another may be loosely defined, dynamic or transient in nature.  In such cases it is necessary to define the transition linkage parameters.  e.g. the _flights_ resource in the following example uses the _flightID_ field from the _Flight_ entity to transition to the _flight_ resource, where _flight_ requires an _id_ path parameter. 
+<pre>
+resource flights
+	collection Flight
+	view { GETEntities }
+	path "/Flight"
+	GET *-> flight id=flightID
+end
+
+resource flight
+	item Flight
+	view { GETEntity }
+	path "/Flight({id})"
+end
+</pre>
 
 
 ## event
