@@ -1,6 +1,15 @@
-# Interaction Resources & Information Services (IRIS)
+# Interaction, Reporting & Information Services (IRIS)
 
-This wiki contains usage documentation for IRIS.  For project overview and getting started guides please click [here] (http://repository.temenosgroup.com/iris/)
+This wiki contains project status and usage documentation for IRIS.  The project overview and getting started guides are currently [here] (http://repository.temenosgroup.com/iris/); this information will be moved to the [public website](http://aphethean.github.com/IRIS/) when the project is open sourced.
+
+## Project status
+
+[[Roadmap]]
+
+[[Current projects]]
+
+
+## Usage docs
 
 * [[RIM]] Resource Interaction Model language reference
 <br>
