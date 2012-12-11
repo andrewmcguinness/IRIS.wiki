@@ -15,12 +15,39 @@
 * interaction-sdk support for parsing navigation properties from the edmx
 * interaction-mashup-twitter mashup example that uses Twitter4J library
 * Improved DOT graph output to show state transitions
+* Added support for links from each element in a collection
 
 ## 0.1.0  (November 2012)
 
+* Added support for deployment in JBoss 5.1
+* Introduced IRIS entity metadata for use at runtime
+* Created jax-rs Atom (OData) Provider based on Apache Abdera
+* Introduced XText based domain specific language to define the Resource Interaction Model
 
+## 0.2.0 (in development)
 
-## 0.2.0
+* HTML5 User-Agent that uses ODataJS client library to navigate an IRIS OData service.
+* Improved support for OData link relations including 'edit' relation for CRUD interactions.
+* Created jax-rs XHTML Provider
+* Added maven plugin to interaction SDK (interaction-rim-plugin) to generate interaction behaviour from RIM
+(planned)
+* Initial runtime support for conditional link evaluation
+* RIM exception resource for error responses
 
+## 0.3.0 (January 2013)
 
-## 0.3.0
+* RIM namespaces and imports
+* ETAG support
+* Resource cache TTL and modified since support
+
+0.4.0 (February / March 2013)
+
+* Interaction SDK Adapters
+* Support for HAL dereferencable link relation documentation
+* URI templates
+* Compact URI's (curie)
+
+0.5.0 (June 2013)
+
+* Sync callout workflow
+* Resource aggregation
