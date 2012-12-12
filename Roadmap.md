@@ -34,20 +34,21 @@
 * Initial runtime support for conditional link evaluation
 * RIM exception resource for error responses
 
-## 0.3.0 (January 2013)
+## 0.3.0 (January / February 2013)
 
 * RIM namespaces and imports
 * ETAG support
 * Resource cache TTL and modified since support
 
-0.4.0 (February / March 2013)
+## 0.4.0 (February / March 2013)
 
 * Interaction SDK Adapters
 * Support for HAL dereferencable link relation documentation
 * URI templates
 * Compact URI's (curie)
 
-0.5.0 (June 2013)
+## 0.5.0 (June 2013)
 
+* .NET IRIS runtime
 * Sync callout workflow
 * Resource aggregation
