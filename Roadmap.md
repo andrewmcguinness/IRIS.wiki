@@ -42,13 +42,17 @@
 
 ## 0.4.0 (February / March 2013)
 
-* Interaction SDK Adapters
+* Interaction SDK Adapters interface
+* Create the SDK as a standalone package that includes various 'adapters'
+* OData / EDMX adapter
+* Maven dependency to include additional adapters
 * Support for HAL dereferencable link relation documentation
 * URI templates
 * Compact URI's (curie)
 
 ## 0.5.0 (June 2013)
 
+* Generic Eclipse plugin to facilitate authoring and usage of custom adapters
 * .NET IRIS runtime
 * Sync callout workflow
 * Resource aggregation
