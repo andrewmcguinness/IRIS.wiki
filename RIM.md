@@ -57,20 +57,29 @@ resource messages
 end
 </pre>
 
-NB - prior to 0.0.4 the first action was used as the view command. e.g.
+
+### actions
+
+A list of `command` or _workflow_ that will be executed when an unsafe transition to a state is made.
 <pre>
 resource messages
 	collection Message
+	view { GETHelloMessage }
 	actions { GETHelloMessage }
 end
 </pre>
 
 
+### relations
 
-
-### actions
-
-A list of `command` or _workflow_ that will be executed when an unsafe transition to a state is made.
+A list of relations that will be used in any links to this state.
+<pre>
+resource messages
+	collection Message
+	view { GETHelloMessage }
+	relations { "mylinkrelation" }
+end
+</pre>
 
 
 ### type
