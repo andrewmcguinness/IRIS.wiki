@@ -60,12 +60,12 @@ end
 
 ### actions
 
-A list of `command` or _workflow_ that will be executed when an unsafe transition to a state is made.
+A list of `command` or _workflow_, separated by `;`, that will be executed when an unsafe transition to a state is made.
 <pre>
 resource messages
 	collection Message
 	view { GETHelloMessage }
-	actions { GETHelloMessage }
+	actions { GETHelloMessage; UpdateMessage }
 end
 </pre>
 
