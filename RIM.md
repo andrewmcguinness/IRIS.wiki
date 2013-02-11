@@ -147,6 +147,35 @@ end
 </pre>
 
 
+### Transition conditionals
+
+A transition from one `resource` to another may be conditional on the existence or non-existence of another resource.  For example, a successful update may transition to the `item` whereas an unsuccessful update may remove the resource and require a transition to the `collection`.  In such cases it is possible to define conditional link expressions using the `OK()` and `NOT_FOUND()` functions.  It is possible to use these transition conditions on all types of transitions.
+<pre>
+events
+	GET GET
+	UPDATE PUT
+end
+commands
+	GetEntities properties
+	GetEntity properties
+	PutEntity properties
+end
+initial resource A
+	collection ENTITY
+	view { GetEntities }
+	GET *-> B
+end
+resource B	item ENTITY
+	view { GetEntity }
+	UPDATE -> B_pseudo
+end
+resource B_pseudo	item ENTITY
+	actions { PutEntity }
+	GET --> A (NOT_FOUND(B))
+	GET --> B  (OK(B))
+end
+</pre>
+
 ## event
 
 Define/describe the semantics of a transition to a resource.
