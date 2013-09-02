@@ -1,6 +1,6 @@
 # Interaction, Reporting & Information Services (IRIS)
 
-This wiki contains project status and usage documentation for IRIS.  The project overview and getting started guides are currently [here] (http://repository.temenosgroup.com/iris/); this information will be moved to the [public website](http://aphethean.github.com/IRIS/) when the project is open sourced.
+This wiki contains project status and usage documentation for IRIS.  The project overview and getting started guides are currently [here] (http://repository.temenosgroup.com/iris/); this information will be moved to the [public website](http://temenostech.github.com/IRIS/) when the project is open sourced.
 
 ## Project status
 
