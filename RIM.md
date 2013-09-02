@@ -186,6 +186,36 @@ Define/describe the semantics of a transition to a resource.
 Define a command for use in an action, view, or workflow.
 
 
+### exception
+
+An exception `resource` is a special resource state used to catch interaction errors for resources which do not have an `onerror` handler. 
+<pre>
+exception resource AirlineException
+	item AirlineError
+	view { GETException }
+end
+</pre>
+
+
+### onerror
+
+The `onerror` keyword declares an error handler which enables resources to delegate the error handling to other resources. 
+<pre>
+resource flights
+	collection Flight
+	view { GETEntities }
+	path "/Flight"
+	GET *-> flight id=flightID
+	onerror --> flightError
+end
+
+resource flightError
+	item FlightError
+	view { GETFlightError }
+end
+</pre>
+
+
 # Grammar
 
 The RIM grammar in EBNF notation can be found here [RIMDsl.xtext](https://github.com/aphethean/IRIS/blob/master/interaction-dsl/com.temenos.interaction.rimdsl/src/com/temenos/interaction/rimdsl/RIMDsl.xtext).  This grammar when used with XText can provide an Eclipse based editor for the RIM language.
