@@ -188,7 +188,7 @@ Define a command for use in an action, view, or workflow.
 
 ### exception
 
-An exception `resource` is a special resource state used to catch interaction errors for resources which do not have an `onerror` handler. 
+An `exception resource` is a special resource state used to catch interaction errors for resources which do not have an `onerror` handler.
 <pre>
 exception resource AirlineException
 	item AirlineError
@@ -214,6 +214,25 @@ resource flightError
 	view { GETFlightError }
 end
 </pre>
+The result of executing the view action on the error resource will be returned as the response of the current request. It may be desirable to return a link to an error details resource in case the current request should return something else such as e.g. a summary of errors.
+<pre>
+resource flights
+        ...
+	onerror --> flightErrorSummary
+end
+
+resource flightErrorSummary
+	item FlightErrorSummary
+	view { GETFlightErrorSummary }
+        GET -> flightErrors
+end
+
+resource flightErrors
+	item FlightError
+	view { GETFlightErrors }
+end
+</pre>
+The additional complexity involved in this step is that a user will have to access flightErrors with a separate request. It is therefore the responsibility of the GETFlightErrorSummary command to store the errors details and GETFlightErrors to retrieve it from intermediate storage. This storage area could be the resource manager, an in-memory database or a cache.
 
 
 # Grammar
