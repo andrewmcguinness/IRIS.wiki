@@ -4,26 +4,33 @@ The Resource Interaction Model (RIM) language allows you to quickly and easily c
 
 _HelloWorld.rim_
 <pre>
+rim HelloWorld {
+// Define the HTTP methods your intend to use and a nice name if you prefer [alias] [HTTP method]
 events
-	GET
+	SEE GET
 end
 
+// Define a set of commands available to your resources.
+// Generally a small set of commands will be reused for a number of resources.
 commands
-	GETHelloMessage properties
-	Noop properties
+	GETEntities
+	Noop optional_configuration_props
 end
 
+// Define a resource that is nothing more than a link to some messages
 initial resource root
 	item ROOT
-	actions { Noop }
+	view { Noop }
 	path "/"
-	GET -> messages
+	SEE -> messages
 end
 
+// Define a resource that will show a collection of messages
 resource messages
 	collection Message
-	view { GETHelloMessage }
+	view { GETEntities }
 end
+}
 </pre>
 
 
