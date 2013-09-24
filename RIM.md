@@ -102,7 +102,34 @@ An individual.
 A collection of individuals.
 
 
+
+### initial resource
+
+An `initial resource` is a special resource state that identifies a logical entry point to the interaction model.  It MAY be used by a runtime container to understand the starting point(s) of the resource graph, a runtime container MAY only bind resources to paths when they exist in the graph from this `initial` starting point.
+<pre>
+initial resource Root
+	item ServiceDocument
+	view { GETServiceDocument }
+end
+</pre>
+
+A set of resource interaction models MUST define one `initial` `resource`.
+
+
+### exception resource
+
+An `exception resource` is a special resource state used to catch interaction errors for resources which do not have an `onerror` handler.
+<pre>
+exception resource AirlineException
+	item AirlineError
+	view { GETException }
+end
+</pre>
+
+
 ### Transitions
+
+#### Defining transitions
 
 Transitions are mostly commonly represented as [links](http://tools.ietf.org/html/rfc5988) through a given [media type](http://tools.ietf.org/html/rfc4288).  They are the main way we provide state or context to our application interactions and they define how a User-Agent can interact with our service.
 
@@ -135,7 +162,7 @@ For each item transition.
 An auto transition.
 
 
-### Transition linkage
+#### Transition linkage
 
 A transition from one `resource` to another may be loosely defined, dynamic or transient in nature.  In such cases it is necessary to define the transition linkage parameters.  e.g. the _flights_ resource in the following example uses the _flightID_ field from the _Flight_ entity to transition to the _flight_ resource, where _flight_ requires an _id_ path parameter. 
 <pre>
@@ -154,7 +181,7 @@ end
 </pre>
 
 
-### Transition conditionals
+#### Transition conditionals
 
 A transition from one `resource` to another may be conditional on the existence or non-existence of another resource.  For example, a successful update may transition to the `item` whereas an unsuccessful update may remove the resource and require a transition to the `collection`.  In such cases it is possible to define conditional link expressions using the `OK()` and `NOT_FOUND()` functions.  It is possible to use these transition conditions on all types of transitions.
 <pre>
@@ -183,28 +210,23 @@ resource B_pseudo	item ENTITY
 end
 </pre>
 
-## event
+## events
 
 Define/describe the semantics of a transition to a resource.
 
+### Defining an event alias
 
-## command
+A runtime container is expected to understand at least the primitive HTTP events `GET`, `PUT`, `POST`, `DELETE`, `HEAD`, and `OPTIONS`.  These events can be given an alias to aide understanding in a domain where HTTP is not the normal conversational way of describing an interaction.
 
-Define a command for use in an action, view, or workflow.
-
-
-### exception
-
-An `exception resource` is a special resource state used to catch interaction errors for resources which do not have an `onerror` handler.
 <pre>
-exception resource AirlineException
-	item AirlineError
-	view { GETException }
+events
+	SEE GET
+	REMOVE DELETE
 end
 </pre>
 
 
-### onerror
+### onerror events
 
 The `onerror` keyword declares an error handler which enables resources to delegate the error handling to other resources. 
 <pre>
@@ -240,6 +262,12 @@ resource flightErrors
 end
 </pre>
 The additional complexity involved in this step is that a user will have to access flightErrors with a separate request. It is therefore the responsibility of the GETFlightErrorSummary command to store the errors details and GETFlightErrors to retrieve it from intermediate storage. This storage area could be the resource manager, an in-memory database or a cache.
+
+
+## commands
+
+Define a command for use in an action, view, or workflow.
+
 
 
 # Organising your source
