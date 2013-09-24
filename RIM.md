@@ -242,6 +242,53 @@ end
 The additional complexity involved in this step is that a user will have to access flightErrors with a separate request. It is therefore the responsibility of the GETFlightErrorSummary command to store the errors details and GETFlightErrors to retrieve it from intermediate storage. This storage area could be the resource manager, an in-memory database or a cache.
 
 
+# Organising your source
+
+The Resource Interaction Model (RIM) language provides a scoping and reuse facility to help you organise your interaction model.  Once you have identified `events`, `commands` or `resource`s that you want to isolate or reuse you can simply wrap them in a `domain` and then `use` your model in a number of other source files.
+
+<pre>
+domain TestDomain {
+    use Common.Global.*
+    use ONE.*
+    
+    rim ONE {
+        commands
+             NoopGET
+        end
+        initial resource A
+             collection ENTITY
+             view { NoopGET }
+             GET -> TestDomain.TWO.B
+        end
+    }
+    rim TWO {
+        commands
+             NoopGET
+        end
+        initial resource B
+             collection ENTITY
+             view { NoopGET }
+             GET -> ONE.A
+             GET -> A
+        end
+    }
+}
+</pre>
+
+## domain
+
+The RIM language uses the `domain` nomenclature to define a container for one or more `rim` objects.  e.g. the example domain TestDomain above defines a `domain` with one resource interaction model (`rim`).
+
+A `domain` MUST be given a unique name, it MUST define at least one `rim`.
+
+
+## rim
+
+The RIM language uses the `rim` nomenclature to define a container for one or more `resource` objects.  e.g. the example `rim` TestDomain.TWO above defines one `resource` called B.
+
+A `rim` MUST be given a unique name, it MUST define at least one `events`, `commands`, or `resource`.
+
+
 # Grammar
 
 The RIM grammar in EBNF notation can be found here [RIMDsl.xtext](https://github.com/aphethean/IRIS/blob/master/interaction-dsl/com.temenos.interaction.rimdsl/src/com/temenos/interaction/rimdsl/RIMDsl.xtext).  This grammar when used with XText can provide an Eclipse based editor for the RIM language.
