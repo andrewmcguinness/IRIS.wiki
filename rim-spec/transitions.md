@@ -1,0 +1,93 @@
+Transitions
+-----------
+
+## transition
+
+Transitions are mostly commonly represented as [links](http://tools.ietf.org/html/rfc5988) through a given [media type](http://tools.ietf.org/html/rfc4288).  They are the main way we provide state or context to our application interactions and they define how a User-Agent can interact with our service.
+
+### Individual
+
+**`->` transition**
+
+Single transition.
+
+<pre>
+initial resource root {
+	type: item
+	entity: ROOT
+	actions: Noop
+	uri: "/"
+	GET -> messages
+}
+
+resource messages {
+	type: collection
+	entity: Message
+	query: GETHelloMessage
+}
+</pre>
+
+
+### ForEach
+
+**`*->` transition**
+
+For each item transition.
+
+
+**`-->` transition**
+
+An auto transition.
+
+
+### Linkage
+
+A transition from one `resource` to another may be loosely defined, dynamic or transient in nature.  In such cases it is necessary to define the transition linkage parameters.  e.g. the _flights_ resource in the following example uses the _flightID_ field from the _Flight_ entity to transition to the _flight_ resource, where _flight_ requires an _id_ path parameter. 
+<pre>
+resource flights {
+	type: collection
+	entity: Flight
+	query: GETEntities
+	uri: "/Flight"
+	GET *-> flight {
+		parameters: id=flightID
+	}
+}
+
+resource flight {
+	type: item
+	entity: Flight
+	query: GETEntity
+	uri: "/Flight({id})"
+}
+</pre>
+
+
+### Conditionals
+
+A transition from one `resource` to another may be conditional on the existence or non-existence of another resource.  For example, a successful update may transition to the `item` whereas an unsuccessful update may remove the resource and require a transition to the `collection`.  In such cases it is possible to define conditional link expressions using the `OK()` and `NOT_FOUND()` functions.  It is possible to use these transition conditions on all types of transitions.
+<pre>
+initial resource A {
+	type: collection
+	entity: ENTITY
+	query: GetEntities
+	GET *-> B
+}
+resource B {
+	type: item
+	entity: ENTITY
+	query: GetEntity
+	PUT -> B_pseudo
+}
+resource B_pseudo {
+	type: item
+	entity: ENTITY
+	actions: PutEntity
+	GET --> A {
+		conditions: NOT_FOUND(B)
+	}
+	GET --> B {
+		conditions: OK(B)
+	}
+}
+</pre>
