@@ -11,8 +11,16 @@
 * [resource query](https://github.com/temenostech/IRIS/wiki/rim-spec/resources.md#query)
 * [resource actions](https://github.com/temenostech/IRIS/wiki/rim-spec/resources.md#actions)
 * [resource relations](https://github.com/temenostech/IRIS/wiki/rim-spec/resources.md#relations)
-* [initial](https://github.com/temenostech/IRIS/wiki/rim-spec/resources.md#initial)
-* [exception](https://github.com/temenostech/IRIS/wiki/rim-spec/resources.md#exception)
+* [initial resource](https://github.com/temenostech/IRIS/wiki/rim-spec/resources.md#initial)
+* [exception resource](https://github.com/temenostech/IRIS/wiki/rim-spec/resources.md#exception)
+* [trait](https://github.com/temenostech/IRIS/wiki/rim-spec/resources.md#trait)
+* [extends](https://github.com/temenostech/IRIS/wiki/rim-spec/resources.md#extends)
+
+###[Relations:](https://github.com/temenostech/IRIS/wiki/rim-spec/relations.md)
+* [relation](https://github.com/temenostech/IRIS/wiki/rim-spec/relations.md#relation)
+* [relation fqn](https://github.com/temenostech/IRIS/wiki/rim-spec/relations.md#fqn)
+* [relation method](https://github.com/temenostech/IRIS/wiki/rim-spec/relations.md#method)
+* [relation description](https://github.com/temenostech/IRIS/wiki/rim-spec/relations.md#description)
 
 ###[Transitions:](https://github.com/temenostech/IRIS/wiki/rim-spec/transitions.md)
 * [Individual transitions](https://github.com/temenostech/IRIS/wiki/rim-spec/transitions.md#individual)  

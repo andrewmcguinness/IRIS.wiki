@@ -49,7 +49,11 @@ resource messages {
 	type: collection
 	entity: Message
 	query: GETHelloMessage
-	relations: "mylinkrelation"
+	relations: [ collection, 
+		{ 
+			fqn: "http://www.myorg.com/rels/mylinkrelation"
+		}
+	]
 }
 </pre>
 
@@ -94,28 +98,81 @@ exception resource AirlineException {
 </pre>
 
 
-## resourceType
+## trait
 
-A `resourceTypes` defines a class of resource and the uri parameters / query paramters that it will accept.  NB - This feature replaces `item` and `collection` `type`s.
+A `trait` defines a class of resource and the uri parameters / query parameters that it will accept.  NB - This feature replaces `item` and `collection` `type`s.
 
 <pre>
 rim Common {
-	resourceType collection {
+	trait collection {
 		description: "Declares a type of resource that contains a collection of entities"
 		queryParameter page {
+			name: "page"
 			description: "Supply a positive integer to request a subset of the Entities in the Collection."
 		}
 		queryParameter pageSize {
+			name: "pageSize"
 			description: "Supply a positive integer to request a limited number of rows be returned."
 		}
 	}
 
-	resourceType item {
+	trait item {
 		description: "Declares a type of resource that contains an individual entity"
 		identifier uriParameter id {
-			description: "An identifier uri parameter, and the id part of the uri"
 			uri: "/{id}"
+			description: "An identifier uri parameter, and the id part of the uri"
 		}
 	}
+}
+</pre>
+
+
+## extends
+
+Using the `extends` keyword, a new `resource` can be defined that adds `traits`, `relations`, `transitions` or overrides any attribute of another resource.  This can be useful when you want to define a fixed set of resources to be used as 'data services' and a separate set of resources to be used as 'interaction services'.
+
+<pre>
+rim Notes {
+
+	//
+	// Interaction Services that guide you to creating new Note's from the root or the collection
+	//
+	resource root {
+		description: "The main entry point for our hypermedia User-Agents"
+		GET -> new_notes
+		POST -> newNote
+	}
+	resource new_notes extends notes {
+		POST -> newNote
+	}
+	resource newNote {
+		type: item
+		entity: Note
+		relations: {
+			fqn: "http://www.myorg.com/rels/new"
+			description: "POST to this resource and you will receive a populated Note in the response payload.  The Note will be populated with the next ID from a stack.  This resource can be safely thrown away without an associate PUT to create the Note"
+		}
+		actions { CreateNextNote }
+		path "/notes/new"
+		PUT -> note
+	}
+
+	//
+	// Data Services
+	//
+	resource notes {
+		type: collection
+		entity: Note
+		view { GETNotes }
+		path "/notes"
+		GET *-> note
+	}
+	resource note {
+		type: item
+		entity: Note
+		view { GETNote }
+		path "/notes/{noteID}"
+	}
+
 }
 </pre>
