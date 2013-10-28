@@ -23,7 +23,7 @@ rim Common {
 	relation new {
 		fqn: "http://www.temenos.com/rels/new"
 		method: POST
-		description: "See 'item' in http://www.iana.org/assignments/link-relations/link-relations.xhtml"
+		description: "Put your User-Agent, developer, and link relation documentation here"
 	}
 
 }
