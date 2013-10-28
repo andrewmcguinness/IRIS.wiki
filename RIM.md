@@ -1,6 +1,7 @@
 ## Index
 
-###[Introduction:](https://github.com/temenostech/IRIS/wiki/rim-spec/introduction.md)
+###[Introduction RIM (current draft 0.4.0):](https://github.com/temenostech/IRIS/wiki/rim-spec/introduction.md)
+[Previous 0.3.0 language specification](https://github.com/temenostech/IRIS/wiki/RIM-0.3.0.md)  
 [RIM Overview](https://github.com/temenostech/IRIS/wiki/rim-spec/introduction.md#overview)  
 [RIM Grammar](https://github.com/temenostech/IRIS/wiki/rim-spec/introduction.md#grammar)
 
