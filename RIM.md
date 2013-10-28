@@ -1,9 +1,9 @@
 ## Index
 
-###[Introduction RIM (current draft 0.4.0):](https://github.com/temenostech/IRIS/wiki/rim-spec/introduction.md)
-[Previous 0.3.0 language specification](https://github.com/temenostech/IRIS/wiki/RIM-0.3.0.md)  
-[RIM Overview](https://github.com/temenostech/IRIS/wiki/rim-spec/introduction.md#overview)  
-[RIM Grammar](https://github.com/temenostech/IRIS/wiki/rim-spec/introduction.md#grammar)
+###[Introduction RIM (current draft 0.4.0):](rim-spec/introduction.md)
+[Previous 0.3.0 language specification](RIM-0.3.0.md)  
+[RIM Overview](rim-spec/introduction.md#overview)  
+[RIM Grammar](rim-spec/introduction.md#grammar)
 
 ###[Resources:](https://github.com/temenostech/IRIS/wiki/rim-spec/resources.md)
 * [resource](https://github.com/temenostech/IRIS/wiki/rim-spec/resources.md#resource)  
@@ -46,4 +46,3 @@
 * [HelloSomeone](https://github.com/temenostech/IRIS/wiki/rim-spec/samples.md#HelloSomeone)
 * [notes](https://github.com/temenostech/IRIS/wiki/rim-spec/samples.md#notes)
 * [External](https://github.com/temenostech/IRIS/wiki/rim-spec/samples.md#External)
-
