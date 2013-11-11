@@ -40,6 +40,29 @@ For each item transition.
 An auto transition.
 
 
+### Embedded
+
+**`+->` transition**
+
+Defines an embedded transition.  An embedded transition eager fetches the target resource and makes the resulting EntityResource or CollectionResource available to the representation stage (the ResourceProvider in jax-rs).
+
+<pre>
+initial resource root {
+	type: item
+	entity: ROOT
+	actions: Noop
+	uri: "/"
+	GET +-> profile
+}
+
+resource profile {
+	type: item
+	entity: UserProfile
+	query: GETEntity
+}
+</pre>
+
+
 ### Linkage
 
 A transition from one `resource` to another may be loosely defined, dynamic or transient in nature.  In such cases it is necessary to define the transition linkage parameters.  e.g. the _flights_ resource in the following example uses the _flightID_ field from the _Flight_ entity to transition to the _flight_ resource, where _flight_ requires an _id_ path parameter. 
