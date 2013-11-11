@@ -44,7 +44,7 @@ An auto transition.
 
 **`+->` transition**
 
-Defines an embedded transition.  An embedded transition eager fetches the target resource and makes the resulting EntityResource or CollectionResource available to the representation stage (the ResourceProvider in jax-rs).
+Defines an embedded transition.  An embedded transition eagerly fetches the target resource and makes the resulting EntityResource or CollectionResource available to the representation stage (the ResourceProvider in jax-rs).
 
 <pre>
 initial resource root {
