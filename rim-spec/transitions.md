@@ -50,7 +50,9 @@ resource flights {
 	query: GETEntities
 	uri: "/Flight"
 	GET *-> flight {
-		parameters: id=flightID
+		parameter id {
+			value: "{flightID}"
+		}
 	}
 }
 
@@ -61,6 +63,42 @@ resource flight {
 	uri: "/Flight({id})"
 }
 </pre>
+
+
+### MultiLinkage
+
+A transition from one `resource` to another may require more than one parameter.  The syntax for defining a transition between these resource can use many `parameter` elements as above e.g.
+<pre>
+resource flights {
+	type: collection
+	entity: Flight
+	query: GETEntities
+	uri: "/Flight"
+	GET *-> flight {
+		parameter id {
+			value: "{flightID}"
+		}
+		parameter abc {
+			value: "somevalue"
+		}
+	}
+}
+</pre>
+
+or a short form as follows
+<pre>
+resource flights {
+	type: collection
+	entity: Flight
+	query: GETEntities
+	uri: "/Flight"
+	GET *-> flight {
+		parameters [ id: "{flightID}", abc: "somevalue" ]
+	}
+}
+</pre>
+
+
 
 
 ### Conditionals

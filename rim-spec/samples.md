@@ -42,7 +42,9 @@ rim HelloWorld {
 
 	resource Root {
 		GET -> Echo {
-			parameters: name="Aaron"
+			parameter name {
+				value: "Aaron"
+			}
 		}
 	}
 
@@ -106,9 +108,9 @@ rim Common {
 		description: "Delete an entity"
 		type: unsafe
 		// an example of specifying command properties in the RIM, typically logical configuration e.g. hosts, ports, etc. would be an implementation concern and be specified in the hypermedia servers configuration files
-		properties: {
+		properties: [
 			abc: "123"
-		}
+		]
 	}
 	command NoopGetOK {
 		description: "Implement a query, but do nothing and always return success result"
@@ -147,15 +149,22 @@ rim Notes {
 		entity: Note
 		query: GetEntities
 		POST -> newNote
-		// TODO could this id=entity.id be removed?  Parameters could be made implicitly available if the entity property or query/uri parameter of the same name is available
+		// TODO could this dot notation e.g. 'entity.id' be removed?  Parameters could be made implicitly available if the entity property or query/uri parameter of the same name is available
 		GET *-> note {
-			parameters: id=entity.id
+			parameter id {
+				value: entity.id
+			}
 		}
 		GET *-> noteDocument
 		DELETE *-> deletedNote {
 			title: "Delete a note"
+			parameter noteID {
+				value: "{id}"
+			}
 			// 'test' parameter:  it is not essential for parameters to exist on the target resource to be passed
-			parameters { noteID=entity.id, test="test" }
+			parameter test {
+				value: "test"
+			}
 			// can only delete if signed in
 			conditions: OK(UserProfile)
 		}
@@ -170,7 +179,9 @@ rim Notes {
 		entity: Note
 		query: GetEntity
 		DELETE -> deletedNote {
-			parameters: noteID=entity.id
+			parameter noteID {
+				value: "{id}"
+			}
 			// can only delete if signed in
 			conditions: OK(UserProfile)
 		}
@@ -245,7 +256,9 @@ rim Notes extends Company {
 
 	resource Root {
 		GET -> Echo {
-			parameters: name="Aaron"
+			parameter name {
+				value: "Aaron"
+			}
 		}
 	}
 
@@ -256,10 +269,14 @@ rim Notes extends Company {
 		query: GetEntities
 		uri: "/documents"
 		GET *-> originalDocument {
-			parameters: docID=entity.gdocid
+			parameter docID {
+				value: entity.gdocid
+			}
 		}
 		GET *-> signedDocument {
-			parameters: docID=entity.id
+			parameter docID {
+				value: entity.id
+			}
 		}
 	}
 

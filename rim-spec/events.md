@@ -44,7 +44,9 @@ resource flights {
 	query: GETEntities
 	uri: "/Flight"
 	GET *-> flight {
-		parameters: id=flightID
+		parameter id {
+			value: "{flightID}"
+		}
 	}
 	onerror --> flightError
 }
