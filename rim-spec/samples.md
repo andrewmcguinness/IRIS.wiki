@@ -155,7 +155,7 @@ rim Notes {
 		DELETE *-> deletedNote {
 			title: "Delete a note"
 			// 'test' parameter:  it is not essential for parameters to exist on the target resource to be passed
-			parameters: noteID=entity.id, test="test"
+			parameters: { noteID=entity.id, test="test" }
 			// can only delete if signed in
 			conditions: OK(UserProfile)
 		}
