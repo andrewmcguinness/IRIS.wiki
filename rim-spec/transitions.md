@@ -116,7 +116,7 @@ resource flights {
 	query: GETEntities
 	uri: "/Flight"
 	GET *-> flight {
-		parameters [ id: "{flightID}", abc: "somevalue" ]
+		parameters [ id="{flightID}", abc="somevalue" ]
 	}
 }
 </pre>

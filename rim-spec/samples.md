@@ -108,8 +108,8 @@ rim Common {
 		description: "Delete an entity"
 		type: unsafe
 		// an example of specifying command properties in the RIM, typically logical configuration e.g. hosts, ports, etc. would be an implementation concern and be specified in the hypermedia servers configuration files
-		properties: [
-			abc: "123"
+		properties [
+			abc: "123", xyz: "blah"
 		]
 	}
 	command NoopGetOK {
