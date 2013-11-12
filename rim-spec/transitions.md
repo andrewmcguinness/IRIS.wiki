@@ -15,7 +15,7 @@ Single transition.
 initial resource root {
 	type: item
 	entity: ROOT
-	actions: Noop
+	actions [ Noop ]
 	uri: "/"
 	GET -> messages
 }
@@ -23,7 +23,7 @@ initial resource root {
 resource messages {
 	type: collection
 	entity: Message
-	query: GETHelloMessage
+	view: GETHelloMessage
 }
 </pre>
 
@@ -50,7 +50,7 @@ Defines an embedded transition.  An embedded transition eagerly fetches the targ
 initial resource root {
 	type: item
 	entity: ROOT
-	actions: Noop
+	actions [ Noop ]
 	uri: "/"
 	GET +-> profile
 }
@@ -58,7 +58,7 @@ initial resource root {
 resource profile {
 	type: item
 	entity: UserProfile
-	query: GETEntity
+	view: GETEntity
 }
 </pre>
 
@@ -70,7 +70,7 @@ A transition from one `resource` to another may be loosely defined, dynamic or t
 resource flights {
 	type: collection
 	entity: Flight
-	query: GETEntities
+	view: GETEntities
 	uri: "/Flight"
 	GET *-> flight {
 		parameter id {
@@ -82,7 +82,7 @@ resource flights {
 resource flight {
 	type: item
 	entity: Flight
-	query: GETEntity
+	view: GETEntity
 	uri: "/Flight({id})"
 }
 </pre>
@@ -95,7 +95,7 @@ A transition from one `resource` to another may require more than one parameter.
 resource flights {
 	type: collection
 	entity: Flight
-	query: GETEntities
+	view: GETEntities
 	uri: "/Flight"
 	GET *-> flight {
 		parameter id {
@@ -113,7 +113,7 @@ or a short form as follows
 resource flights {
 	type: collection
 	entity: Flight
-	query: GETEntities
+	view: GETEntities
 	uri: "/Flight"
 	GET *-> flight {
 		parameters [ id="{flightID}", abc="somevalue" ]
@@ -131,24 +131,24 @@ A transition from one `resource` to another may be conditional on the existence 
 initial resource A {
 	type: collection
 	entity: ENTITY
-	query: GetEntities
+	view: GetEntities
 	GET *-> B
 }
 resource B {
 	type: item
 	entity: ENTITY
-	query: GetEntity
+	view: GetEntity
 	PUT -> B_pseudo
 }
 resource B_pseudo {
 	type: item
 	entity: ENTITY
-	actions: PutEntity
+	actions [ PutEntity ]
 	GET --> A {
-		conditions: NOT_FOUND(B)
+		condition: NOT_FOUND(B)
 	}
 	GET --> B {
-		conditions: OK(B)
+		condition: OK(B)
 	}
 }
 </pre>

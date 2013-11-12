@@ -13,7 +13,7 @@ rim HelloWorld {
 
 	resource Echo {
 		entity: Message
-		query: GetUsingQueryParameters
+		view: GetUsingQueryParameters
 	}
 
 }
@@ -53,7 +53,7 @@ rim HelloWorld {
 			description: "The name of a person to say hello to."
 		}
 		entity: Message
-		query: GetUsingQueryParameters
+		view: GetUsingQueryParameters
 	}
 
 }
@@ -147,7 +147,7 @@ rim Notes {
 	resource notes {
 		type: collection
 		entity: Note
-		query: GetEntities
+		view: GetEntities
 		POST -> newNote
 		// TODO could this dot notation e.g. 'entity.id' be removed?  Parameters could be made implicitly available if the entity property or query/uri parameter of the same name is available
 		GET *-> note {
@@ -166,31 +166,31 @@ rim Notes {
 				value: "test"
 			}
 			// can only delete if signed in
-			conditions: OK(UserProfile)
+			condition: OK(UserProfile)
 		}
 	}
 
 	resource UserProfile {
-		query: NoopGetOK
+		view: NoopGetOK
 	}
 
 	resource note {
 		type: item
 		entity: Note
-		query: GetEntity
+		view: GetEntity
 		DELETE -> deletedNote {
 			parameter noteID {
 				value: "{id}"
 			}
 			// can only delete if signed in
-			conditions: OK(UserProfile)
+			condition: OK(UserProfile)
 		}
 	}
 
 	resource deletedNote {
 		type: item
 		entity: Note
-		actions: DELETENote
+		actions [ DELETENote ]
 		GET --> notes
 	}
 
@@ -198,7 +198,7 @@ rim Notes {
 		type: item
 		entity: ID
 		relations: { "http://www.temenos.com/rels/new" }
-		actions: CreateEntity
+		actions [ CreateEntity ]
 		uri: "/new"
 		PUT --> note {
 			title: "Update the note"
@@ -266,7 +266,7 @@ rim Notes extends Company {
 	resource documents {
 		type: collection
 		entity: Document
-		query: GetEntities
+		view: GetEntities
 		uri: "/documents"
 		GET *-> originalDocument {
 			parameter docID {
@@ -284,7 +284,7 @@ rim Notes extends Company {
 	// logically this resources uri is https://docs.google.com/document/d/{docID}
 	external resource originalDocument {
 		entity: Empty
-		query: NoopGet
+		view: NoopGet
 		mediaTypes: "application/pdf", "application/msword"
 		baseUri: "https://docs.google.com/document/d"
 		uri: "/{docID}"
@@ -298,7 +298,7 @@ rim Notes extends Company {
 	// logically this resources uri is /documents/{docID}
 	external resource signedDocument {
 		entity: Note
-		query: GetPDFDocument
+		view: GetPDFDocument
 		mediaTypes: "application/pdf"
 		baseUri: ""
 		uri: "/documents/{docID}"

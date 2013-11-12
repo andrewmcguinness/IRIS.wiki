@@ -41,7 +41,7 @@ The `onerror` keyword declares an error handler which enables resources to deleg
 resource flights {
 	type: collection
 	entity: Flight
-	query: GETEntities
+	view: GETEntities
 	uri: "/Flight"
 	GET *-> flight {
 		parameter id {
@@ -54,7 +54,7 @@ resource flights {
 resource flightError {
 	type: item
 	entity: FlightError
-	query: GETFlightError
+	view: GETFlightError
 }
 </pre>
 The result of executing the view action on the error resource will be returned as the response of the current request. It may be desirable to return a link to an error details resource in case the current request should return something else such as e.g. a summary of errors.
@@ -67,14 +67,14 @@ resource flights {
 resource flightErrorSummary {
 	type: item
 	entity: FlightErrorSummary
-	query: GETFlightErrorSummary
+	view: GETFlightErrorSummary
 	GET -> flightErrors
 }
 
 resource flightErrors {
 	type: item
 	entity: FlightError
-	query: GETFlightErrors
+	view: GETFlightErrors
 }
 </pre>
 The additional complexity involved in this step is that a user will have to access flightErrors with a separate request. It is therefore the responsibility of the GETFlightErrorSummary command to store the errors details and GETFlightErrors to retrieve it from intermediate storage. This storage area could be the resource manager, an in-memory database or a cache.

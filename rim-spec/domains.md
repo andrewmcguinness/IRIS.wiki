@@ -24,7 +24,7 @@ domain TestDomain {
         initial resource A {
 			type: collection
 			entity: ENTITY
-			query: NoopGET
+			view: NoopGET
 			GET -> TestDomain.TWO.B
 		}
     }
@@ -32,7 +32,7 @@ domain TestDomain {
         initial resource B {
 			type: collection
 			entity: ENTITY
-			query: NoopGET
+			view: NoopGET
 			GET -> ONE.A
 			GET -> A
         end

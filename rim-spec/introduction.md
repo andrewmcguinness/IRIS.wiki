@@ -26,30 +26,32 @@ _HelloWorld.rim_
 <pre>
 rim HelloWorld {
 // Define the HTTP methods your intend to use and a nice name if you prefer [alias] [HTTP method]
-events
-	SEE GET
-end
+event SEE {
+	method: GET
+}
 
 // Define a set of commands available to your resources.
 // Generally a small set of commands will be reused for a number of resources.
-commands
-	GETEntities
-	Noop optional_configuration_props
-end
+command	GETEntities
+command Noop {
+	properties [ configuration_props="optional" ]
+}
 
 // Define a resource that is nothing more than a link to some messages
-initial resource root
-	item ROOT
-	view { Noop }
-	path "/"
+initial resource root {
+	type: item
+	entity: ROOT
+	view: Noop
+	path: "/"
 	SEE -> messages
-end
+}
 
 // Define a resource that will show a collection of messages
-resource messages
-	collection Message
-	view { GETEntities }
-end
+resource messages {
+	type: collection
+	entity: Message
+	view: GETEntities
+}
 }
 </pre>
 

@@ -3,7 +3,7 @@ Commands
 
 ## command
 
-Define a command for use in an action, query, or workflow.
+Define a command for use in an action, view, or workflow.
 
 <pre>
 	command GetEntity {

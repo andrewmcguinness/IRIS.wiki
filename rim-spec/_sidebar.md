@@ -9,7 +9,7 @@
 * [resource](resources#resource)  
 * [resource type](resources#type)
 * [resource entity](resources#entity)
-* [resource query](resources#query)
+* [resource view](resources#view)
 * [resource actions](resources#actions)
 * [resource relations](resources#relations)
 * [initial resource](resources#initial)

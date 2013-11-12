@@ -8,7 +8,7 @@ The RIM language uses the `resource` nomenclature to define a container for an e
 resource messages {
 	type: collection
 	entity: Message
-	query: GETHelloMessage
+	view: GETHelloMessage
 }
 </pre>
 
@@ -24,7 +24,7 @@ A `command` or _workflow_ that will be executed when a safe transition to a stat
 resource messages {
 	type: collection
 	entity: Message
-	query: GETHelloMessage
+	view: GETHelloMessage
 }
 </pre>
 
@@ -36,7 +36,7 @@ A list of `command` or _workflow_, separated by `;`, that will be executed when 
 resource messages {
 	type: collection
 	entity: Message
-	actions: GETHelloMessage; UpdateMessage
+	actions [ GETHelloMessage; UpdateMessage ]
 }
 </pre>
 
@@ -48,8 +48,8 @@ A list of relations that will be used in any links to this state.
 resource messages {
 	type: collection
 	entity: Message
-	query: GETHelloMessage
-	relations: [ collection, 
+	view: GETHelloMessage
+	relations [ collection, 
 		{ 
 			fqn: "http://www.myorg.com/rels/mylinkrelation"
 		}
@@ -79,7 +79,7 @@ An `initial resource` is a special resource state that identifies a logical entr
 initial resource Root {
 	type: item
 	entity: ServiceDocument
-	query: GETServiceDocument
+	view: GETServiceDocument
 }
 </pre>
 
@@ -93,7 +93,7 @@ An `exception resource` is a special resource state used to catch interaction er
 exception resource AirlineException {
 	type: item
 	entity: AirlineError
-	query: GETException
+	view: GETException
 }
 </pre>
 
@@ -148,12 +148,12 @@ rim Notes {
 	resource newNote {
 		type: item
 		entity: Note
-		relations: {
+		relations [{
 			fqn: "http://www.myorg.com/rels/new"
 			description: "POST to this resource and you will receive a populated Note in the response payload.  The Note will be populated with the next ID from a stack.  This resource can be safely thrown away without an associate PUT to create the Note"
-		}
+		}]
 		actions { CreateNextNote }
-		path "/notes/new"
+		path: "/notes/new"
 		PUT -> note
 	}
 
@@ -164,14 +164,14 @@ rim Notes {
 		type: collection
 		entity: Note
 		view { GETNotes }
-		path "/notes"
+		path: "/notes"
 		GET *-> note
 	}
 	resource note {
 		type: item
 		entity: Note
 		view { GETNote }
-		path "/notes/{noteID}"
+		path: "/notes/{noteID}"
 	}
 
 }
