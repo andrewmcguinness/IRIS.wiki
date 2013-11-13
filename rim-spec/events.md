@@ -42,7 +42,7 @@ resource flights {
 	type: collection
 	entity: Flight
 	view: GETEntities
-	uri: "/Flight"
+	path: "/Flight"
 	GET *-> flight {
 		parameter id {
 			value: "{flightID}"

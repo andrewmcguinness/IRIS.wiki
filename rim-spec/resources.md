@@ -58,7 +58,20 @@ resource messages {
 </pre>
 
 
-### type (deprecated at 0.4.0)
+### path
+
+A resource MAY define a path to this conceptual resource; this will form the hierarchical part of the logical uri at runtime see [rfc3986](http://tools.ietf.org/html/rfc3986)
+<pre>
+resource messages {
+	type: collection
+	entity: Message
+	view: GETHelloMessage
+	path: "/messages"
+}
+</pre>
+
+
+### type (deprecated at 0.4.0, see trait)
 
 A `resource` can define one of two [types](http://tools.ietf.org/html/rfc6573) of resource; they are either an `item` or a `collection` 
 
@@ -100,7 +113,7 @@ exception resource AirlineException {
 
 ## trait
 
-A `trait` defines a class of resource and the uri parameters / query parameters that it will accept.  NB - This feature replaces `item` and `collection` `type`s.
+A `trait` defines a class of resource and the path parameters / query parameters that it will accept.  NB - This feature replaces `item` and `collection` `type`s.
 
 <pre>
 rim Common {
@@ -118,9 +131,9 @@ rim Common {
 
 	trait item {
 		description: "Declares a type of resource that contains an individual entity"
-		identifier uriParameter id {
-			uri: "/{id}"
-			description: "An identifier uri parameter, and the id part of the uri"
+		identifier pathParameter id {
+			path: "/{id}"
+			description: "An identifier path parameter, and will form the id part of the logical uri"
 		}
 	}
 }

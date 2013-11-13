@@ -129,9 +129,9 @@ rim Common {
 
 	resourceType item {
 		description: "Declares a type of resource that contains an individual entity"
-		identifier uriParameter id {
-			description: "An identifier uri parameter, and the id part of the uri"
-			uri: "/{id}"
+		identifier pathParameter id {
+			description: "An identifier path parameter, and will form the id part of the logical uri"
+			path: "/{id}"
 		}
 	}
 
@@ -142,14 +142,14 @@ rim Notes {
 	use SimpleModel.Common.*
 
 	// all resources in this 'rim' will be based from '/notes'
-	uri: "/notes"
+	path: "/notes"
 
 	resource notes {
 		type: collection
 		entity: Note
 		view: GetEntities
 		POST -> newNote
-		// TODO could this dot notation e.g. 'entity.id' be removed?  Parameters could be made implicitly available if the entity property or query/uri parameter of the same name is available
+		// TODO could this dot notation e.g. 'entity.id' be removed?  Parameters could be made implicitly available if the entity property or query/path parameter of the same name is available
 		GET *-> note {
 			parameter id {
 				value: entity.id
@@ -199,7 +199,7 @@ rim Notes {
 		entity: ID
 		relations: { "http://www.temenos.com/rels/new" }
 		actions [ CreateEntity ]
-		uri: "/new"
+		path: "/new"
 		PUT --> note {
 			title: "Update the note"
 		}
@@ -239,16 +239,16 @@ rim Common {
 	}
 	resourceType item {
 		description: "Declares a type of resource that contains an individual entity"
-		identifier uriParameter id {
-			description: "An identifier uri parameter, and the id part of the uri"
-			uri: "/{id}"
+		identifier pathParameter id {
+			description: "An identifier path parameter, and will form the id part of the logical uri"
+			path: "/{id}"
 		}
 	}
 
 } // end Common
 
 rim Company {
-	uri: "/{companyid}"
+	path: "/{companyid}"
 }
 
 rim Notes extends Company {
@@ -262,12 +262,12 @@ rim Notes extends Company {
 		}
 	}
 
-	// logically this resources uri is /{companyid}/documents
+	// logically this resources path is /{companyid}/documents
 	resource documents {
 		type: collection
 		entity: Document
 		view: GetEntities
-		uri: "/documents"
+		path: "/documents"
 		GET *-> originalDocument {
 			parameter docID {
 				value: entity.gdocid
@@ -287,7 +287,7 @@ rim Notes extends Company {
 		view: NoopGet
 		mediaTypes: "application/pdf", "application/msword"
 		baseUri: "https://docs.google.com/document/d"
-		uri: "/{docID}"
+		path: "/{docID}"
 		queryParameter docID {
 			description: "The document identifier"
 			binding: required
@@ -295,14 +295,14 @@ rim Notes extends Company {
 	}
 
 	// this hits a document server
-	// logically this resources uri is /documents/{docID}
+	// logically this resources path is /documents/{docID}
 	external resource signedDocument {
 		entity: Note
 		view: GetPDFDocument
 		mediaTypes: "application/pdf"
 		baseUri: ""
-		uri: "/documents/{docID}"
-		uriParameter docID {
+		path: "/documents/{docID}"
+		pathParameter docID {
 			description: "The document identifier"
 			binding: required
 		}

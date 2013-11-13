@@ -16,7 +16,7 @@ initial resource root {
 	type: item
 	entity: ROOT
 	actions [ Noop ]
-	uri: "/"
+	path: "/"
 	GET -> messages
 }
 
@@ -51,7 +51,7 @@ initial resource root {
 	type: item
 	entity: ROOT
 	actions [ Noop ]
-	uri: "/"
+	path: "/"
 	GET +-> profile
 }
 
@@ -71,7 +71,7 @@ resource flights {
 	type: collection
 	entity: Flight
 	view: GETEntities
-	uri: "/Flight"
+	path: "/Flight"
 	GET *-> flight {
 		parameter id {
 			value: "{flightID}"
@@ -83,7 +83,7 @@ resource flight {
 	type: item
 	entity: Flight
 	view: GETEntity
-	uri: "/Flight({id})"
+	path: "/Flight({id})"
 }
 </pre>
 
@@ -96,7 +96,7 @@ resource flights {
 	type: collection
 	entity: Flight
 	view: GETEntities
-	uri: "/Flight"
+	path: "/Flight"
 	GET *-> flight {
 		parameter id {
 			value: "{flightID}"
@@ -114,7 +114,7 @@ resource flights {
 	type: collection
 	entity: Flight
 	view: GETEntities
-	uri: "/Flight"
+	path: "/Flight"
 	GET *-> flight {
 		parameters [ id="{flightID}", abc="somevalue" ]
 	}
