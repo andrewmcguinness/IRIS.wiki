@@ -32,23 +32,17 @@ rim Common {
 
 ### fqn
 
-(required)
-
-Fully qualified link relation name.  Where this relation defines an IANA registered link relation it may appear in a shortened form such as 'collection', 'item', 'edit', etc rather than the fully qualified form such as `<protocol>:<host>/rels/<relation name>`
+A `relation` MUST define a `fqn`.  The `fqn` element identifies this relation; it MAY use short form IANA registered [list](http://www.iana.org/assignments/link-relations/link-relations.xhtml) names for link relations or it MAY identify this relation with a fully qualified uri such as `<scheme name>:<domain>/rels/<relation name>`.  A User-Agent CAN attempt to dereference this `fqn`, but in accordance with [rfc5988](http://tools.ietf.org/html/rfc5988) this is only intended to be used as a globally unique name.
 
 
 ### method
 
-(optional)
-
-The HTTP method expected to be used on this resource.
+A `relation` MAY define an HTTP method expected to be used on this resource.
 
 
 ### description
 
-(optional)
-
-The description element is a free form text field where you should describe how you intend a User-Agent to interact with this type of resource.
+A `relation` MAY define a `description` element; `description` is a free form text field where you should describe how you intend a User-Agent to interact with this type of resource.
 
 
 ## Usage

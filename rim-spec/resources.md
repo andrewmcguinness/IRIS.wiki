@@ -165,7 +165,7 @@ rim Notes {
 			fqn: "http://www.myorg.com/rels/new"
 			description: "POST to this resource and you will receive a populated Note in the response payload.  The Note will be populated with the next ID from a stack.  This resource can be safely thrown away without an associate PUT to create the Note"
 		}]
-		actions { CreateNextNote }
+		actions [ CreateNextNote ]
 		path: "/notes/new"
 		PUT -> note
 	}
@@ -176,14 +176,14 @@ rim Notes {
 	resource notes {
 		type: collection
 		entity: Note
-		view { GETNotes }
+		view: GETNotes
 		path: "/notes"
 		GET *-> note
 	}
 	resource note {
 		type: item
 		entity: Note
-		view { GETNote }
+		view: GETNote
 		path: "/notes/{noteID}"
 	}
 

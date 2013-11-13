@@ -197,7 +197,7 @@ rim Notes {
 	resource newNote {
 		type: item
 		entity: ID
-		relations: { "http://www.temenos.com/rels/new" }
+		relations [{ fqn: "http://www.temenos.com/rels/new" }]
 		actions [ CreateEntity ]
 		path: "/new"
 		PUT --> note {
