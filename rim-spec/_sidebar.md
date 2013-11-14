@@ -11,6 +11,7 @@
 * [resource entity](resources#entity)
 * [resource view](resources#view)
 * [resource actions](resources#actions)
+* [resource commandproperties](resources#commandproperties)
 * [resource relations](resources#relations)
 * [initial resource](resources#initial)
 * [exception resource](resources#exception)
@@ -38,6 +39,7 @@
 
 ###[Commands:](commands)
 * [command](commands#command)  
+* [command commandproperties](command#commandproperties)
 
 ###[Organising your source:](domains)
 * [domain](domains#domain)

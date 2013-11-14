@@ -31,12 +31,26 @@ resource messages {
 
 ### actions
 
-A list of `command` or _workflow_, separated by `;`, that will be executed when an unsafe transition to a state is made.
+A list of `command` or _workflow_, separated by `,`, that will be executed when an unsafe transition to a state is made.
 <pre>
 resource messages {
 	type: collection
 	entity: Message
-	actions [ GETHelloMessage; UpdateMessage ]
+	actions [ GETHelloMessage, UpdateMessage ]
+}
+</pre>
+
+
+### commandproperties
+
+A resource MUST define a command that will be executed when the resource is dereferenced by a User-Agent or client, see `view` or `actions` type of commands.  These commands MAY define `properties` that set or override any `properties` already defined on the `command`.
+<pre>
+resource messages {
+	type: collection
+	entity: Message
+	view: GETHelloMessage {
+		properties [ greeting="Hey" ]
+	}
 }
 </pre>
 

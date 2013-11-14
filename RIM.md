@@ -11,6 +11,7 @@
 * [resource entity](resources#entity)
 * [resource view](resources#view)
 * [resource actions](resources#actions)
+* [resource commandproperties](resources#commandproperties)
 * [resource relations](resources#relations)
 * [initial resource](resources#initial)
 * [exception resource](resources#exception)
@@ -24,9 +25,11 @@
 * [relation description](relations#description)
 
 ###[Transitions:](transitions)
-* [Individual transitions](transitions#individual)  
-* [For each (collection item) transitions](transitions#foreach)  
-* [Linkage](transitions#linkage)  
+* [Individual transitions](transitions#individual)
+* [For each (collection item) transitions](transitions#foreach)
+* [Embedded transitions](transitions#embedded)
+* [Linkage parameter](transitions#linkage)  
+* [Linkage multiple parameters](transitions#multilinkage)  
 * [Conditionals](transitions#conditionals)  
 
 ###[Events:](events)
@@ -36,6 +39,7 @@
 
 ###[Commands:](commands)
 * [command](commands#command)  
+* [command commandproperties](command#commandproperties)
 
 ###[Organising your source:](domains)
 * [domain](domains#domain)
