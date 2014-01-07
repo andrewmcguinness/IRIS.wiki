@@ -57,17 +57,13 @@ resource messages {
 
 ### relations
 
-A list of relations that will be used in any links to this state.
+A list of relations that MAY be used in any links to this state.  Accepts a relation reference or a string which can be used as fully qualified name.
 <pre>
 resource messages {
 	type: collection
 	entity: Message
 	view: GETHelloMessage
-	relations [ collection, 
-		{ 
-			fqn: "http://www.myorg.com/rels/mylinkrelation"
-		}
-	]
+	relations [ collection, "http://www.myorg.com/rels/profile" ]
 }
 </pre>
 
