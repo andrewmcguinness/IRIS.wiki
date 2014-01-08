@@ -21,7 +21,6 @@
 ###[Relations:](relations)
 * [relation](relations#relation)
 * [relation fqn](relations#fqn)
-* [relation method](relations#method)
 * [relation description](relations#description)
 
 ###[Transitions:](transitions)
