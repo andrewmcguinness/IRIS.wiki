@@ -247,12 +247,11 @@ rim Common {
 
 } // end Common
 
-rim Company {
-	path: "/{companyid}"
-}
-
-rim Notes extends Company {
+rim CompanyNotes {
 	use External.Common.*
+
+	// Each resource in this RIM is made available within the context of a specific company
+	basepath: "/{companyid}"
 
 	resource Root {
 		GET -> Echo {
