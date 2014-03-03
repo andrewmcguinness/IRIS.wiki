@@ -24,35 +24,37 @@
 * Created jax-rs Atom (OData) Provider based on Apache Abdera
 * Introduced XText based domain specific language to define the Resource Interaction Model
 
-## 0.2.0 (in development)
-
+## 0.2.0 (Feb 2013)
 * HTML5 User-Agent that uses ODataJS client library to navigate an IRIS OData service.
 * Improved support for OData link relations including 'edit' relation for CRUD interactions.
 * Created jax-rs XHTML Provider
 * Added maven plugin to interaction SDK (interaction-rim-plugin) to generate interaction behaviour from RIM
 (planned)
 * Initial runtime support for conditional link evaluation
+
+## 0.3.0 (September 2013)
 * RIM exception resource for error responses
+* Interaction SDK Adapters interface
+* Upgraded OData4J dependency to 0.7.0
+* OData support for Bag via an extension
+* Mule integration commands
+* Sync callout workflow [Resource actions](https://github.com/temenostech/IRIS/wiki/resources#wiki-actions) 
 
-## 0.3.0 (January / February 2013)
-
+## 0.4.0 (March 2014)
 * RIM namespaces and imports
 * ETAG support
-* Resource cache TTL and modified since support
-
-## 0.4.0 (February / March 2013)
-
-* Interaction SDK Adapters interface
 * Create the SDK as a standalone package that includes various 'adapters'
 * OData / EDMX adapter
 * Maven dependency to include additional adapters
 * Support for HAL dereferencable link relation documentation
+* Resource aggregation [Embedded transitions](https://github.com/temenostech/IRIS/wiki/transitions#wiki-embedded)
+
+## 0.5.0 (development - Aug 2014)
 * URI templates
 * Compact URI's (curie)
-
-## 0.5.0 (June 2013)
-
+* Dynamic resource transitions
 * Generic Eclipse plugin to facilitate authoring and usage of custom adapters
+* Resource cache TTL and modified since support
+
+0.6.0 (Feb 2015)
 * .NET IRIS runtime
-* Sync callout workflow
-* Resource aggregation
