@@ -27,6 +27,7 @@
 * [Individual transitions](transitions#individual)
 * [For each (collection item) transitions](transitions#foreach)
 * [Embedded transitions](transitions#embedded)
+* [Dynamic transitions](transitions#dynamic)
 * [Linkage parameter](transitions#linkage)  
 * [Linkage multiple parameters](transitions#multilinkage)  
 * [Conditionals](transitions#conditionals)  
