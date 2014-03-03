@@ -63,6 +63,23 @@ resource profile {
 </pre>
 
 
+### Dynamic
+
+**`-> "literal"` transition**
+
+Defines a dynamic transition.  A dynamic transition can use a string literal resource name or a property of the fetched entity to define a transition to a target resource.  At runtime the `"literal"` value will be used during a resource lookup while creating the link, failure to resolve the target resource MUST result in a runtime exception i.e. a 500 error.
+
+<pre>
+resource profile {
+	type: item
+	entity: UserProfile
+	view: GETEntity
+	// Menu is a property of the UserProfile entity
+	GET -> "{Menu}"
+}
+</pre>
+
+
 ### Linkage
 
 A transition from one `resource` to another may be loosely defined, dynamic or transient in nature.  In such cases it is necessary to define the transition linkage parameters.  e.g. the _flights_ resource in the following example uses the _flightID_ field from the _Flight_ entity to transition to the _flight_ resource, where _flight_ requires an _id_ path parameter. 
