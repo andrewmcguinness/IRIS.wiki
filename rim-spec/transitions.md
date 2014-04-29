@@ -35,9 +35,28 @@ resource messages {
 For each item transition.
 
 
+### Auto
+
 **`-->` transition**
 
-An auto transition.
+Defines an auto transition.  An auto transition allows processing of a request with one resource and producing a response from another.  A typical use case for create may require the request to be processed and use an auto transition to the created resource item.
+
+<pre>
+resource create {
+	type: item
+	entity: Note
+	actions [ CreateEntity ]
+	path: "/notes"
+	GET --> note
+}
+
+resource note {
+	type: item
+	entity: Note
+	view: GETEntity
+	path: "/notes/{id}"
+}
+</pre>
 
 
 ### Embedded
