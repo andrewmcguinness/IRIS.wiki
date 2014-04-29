@@ -59,6 +59,13 @@ resource note {
 </pre>
 
 
+### Redirect
+
+**`->>` transition**
+
+Defines a redirect transition.  A redirect transition informs the User-Agent that the resource they are seeking can be found somewhere else.  These transitions can be conditional and pass parameters.
+
+
 ### Embedded
 
 **`+->` transition**
