@@ -63,7 +63,7 @@ resource note {
 
 **`->>` transition**
 
-Defines a redirect transition.  A redirect transition informs the User-Agent that the resource they are seeking can be found somewhere else.  At 0.5.0 these transitions cannot be conditional (this means exactly one redirect transition one a resource) and pass all query parameters.
+Defines a redirect transition.  A redirect transition informs the User-Agent that the resource they are seeking can be found somewhere else.  At 0.5.0 these transitions cannot be conditional (this means exactly one redirect transition for one a resource) and pass all query parameters.
 
 
 ### Embedded
