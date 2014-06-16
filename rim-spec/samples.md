@@ -28,7 +28,7 @@ A very trivial example that contains one transition and is quite probably the si
 
 <pre>
 
-rim HelloWorld {
+rim HelloSomeone {
 
 	event GET {
 		method: GET
