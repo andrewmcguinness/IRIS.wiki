@@ -39,4 +39,4 @@ A `relation` MAY define a `description` element; `description` is a free form te
 
 ## Usage
 
-See [resource relations](https://github.com/temenostech/IRIS/wiki/rim-spec/resources.md#relations)
+See [resource relations](https://github.com/temenostech/IRIS/wiki/resources#relations)
