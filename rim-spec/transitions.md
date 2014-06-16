@@ -27,6 +27,34 @@ resource messages {
 }
 </pre>
 
+### Conditionals
+
+A transition from one `resource` to another may be conditional on the existence or non-existence of another resource.  For example, a successful update may transition to the `item` whereas an unsuccessful update may remove the resource and require a transition to the `collection`.  In such cases it is possible to define conditional link expressions using the `OK()` and `NOT_FOUND()` functions.  It is possible to use these transition conditions on all types of transitions.
+<pre>
+initial resource A {
+	type: collection
+	entity: ENTITY
+	view: GetEntities
+	GET *-> B
+}
+resource B {
+	type: item
+	entity: ENTITY
+	view: GetEntity
+	PUT -> B_pseudo
+}
+resource B_pseudo {
+	type: item
+	entity: ENTITY
+	actions [ PutEntity ]
+	GET --> A {
+		condition: NOT_FOUND(B)
+	}
+	GET --> B {
+		condition: OK(B)
+	}
+}
+</pre>
 
 ### ForEach
 
@@ -63,7 +91,7 @@ resource note {
 
 **`->>` transition**
 
-Defines a redirect transition.  A redirect transition informs the User-Agent that the resource they are seeking can be found somewhere else.  At 0.5.0 these transitions cannot be conditional (this means exactly one redirect transition for one a resource) and pass all query parameters.
+Defines a redirect transition.  A redirect transition informs the User-Agent that the resource they are seeking can be found somewhere else.  At 0.5.0 these transitions cannot be conditional (this means exactly one redirect transition for a resource) and pass all query parameters.
 
 
 ### Embedded
@@ -160,38 +188,6 @@ resource flights {
 	path: "/Flight"
 	GET *-> flight {
 		parameters [ id="{flightID}", abc="somevalue" ]
-	}
-}
-</pre>
-
-
-
-
-### Conditionals
-
-A transition from one `resource` to another may be conditional on the existence or non-existence of another resource.  For example, a successful update may transition to the `item` whereas an unsuccessful update may remove the resource and require a transition to the `collection`.  In such cases it is possible to define conditional link expressions using the `OK()` and `NOT_FOUND()` functions.  It is possible to use these transition conditions on all types of transitions.
-<pre>
-initial resource A {
-	type: collection
-	entity: ENTITY
-	view: GetEntities
-	GET *-> B
-}
-resource B {
-	type: item
-	entity: ENTITY
-	view: GetEntity
-	PUT -> B_pseudo
-}
-resource B_pseudo {
-	type: item
-	entity: ENTITY
-	actions [ PutEntity ]
-	GET --> A {
-		condition: NOT_FOUND(B)
-	}
-	GET --> B {
-		condition: OK(B)
 	}
 }
 </pre>
