@@ -17,6 +17,7 @@
 * [exception resource](resources#exception)
 * [trait](resources#trait)
 * [extends](resources#extends)
+* [onerror](events#onerror)  
 
 ###[Relations:](relations)
 * [relation](relations#relation)
@@ -35,7 +36,6 @@
 ###[Events:](events)
 * [event](events#event)  
 * [event alias](events#alias)  
-* [onerror](events#onerror)  
 
 ###[Commands:](commands)
 * [command](commands#command)  
