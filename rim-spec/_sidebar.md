@@ -17,7 +17,7 @@
 * [exception resource](resources#exception)
 * [trait](resources#trait)
 * [extends](resources#extends)
-* [onerror](events#onerror)  
+* [onerror](resources#onerror)  
 
 ###[Relations:](relations)
 * [relation](relations#relation)
