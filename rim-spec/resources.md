@@ -43,13 +43,13 @@ resource messages {
 
 ### commandproperties
 
-A resource MUST define a command that will be executed when the resource is dereferenced by a User-Agent or client, see `view` or `actions` type of commands.  These commands MAY define `properties` that set or override any `properties` already defined on the `command`.
+A resource MUST define a command that will be executed when the resource is dereferenced by a User-Agent or client, see `view` or `actions` type of commands.  These commands MAY define `properties` that set or override any `properties` already defined on the `command`. They MAY define a `cache` which hints how long (in seconds) the resource fetched by that command can be considered valid.
 <pre>
 resource messages {
 	type: collection
 	entity: Message
 	view: GETHelloMessage {
-		properties [ greeting="Hey" ]
+		properties [ greeting="Hey" ] cache 300
 	}
 }
 </pre>
