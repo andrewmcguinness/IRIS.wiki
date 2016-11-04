@@ -144,9 +144,7 @@ resource flights {
 	view: GETEntities
 	path: "/Flight"
 	GET *-> flight {
-		parameter id {
-			value: "{flightID}"
-		}
+		parameters [ id = "{flightID}" ]
 	}
 }
 
@@ -161,25 +159,8 @@ resource flight {
 
 ### MultiLinkage
 
-A transition from one `resource` to another may require more than one parameter.  The syntax for defining a transition between these resource can use many `parameter` elements as above e.g.
-<pre>
-resource flights {
-	type: collection
-	entity: Flight
-	view: GETEntities
-	path: "/Flight"
-	GET *-> flight {
-		parameter id {
-			value: "{flightID}"
-		}
-		parameter abc {
-			value: "somevalue"
-		}
-	}
-}
-</pre>
+A transition from one `resource` to another may require more than one parameter.  The syntax for defining a transition between these resource can use many `parameter` assignments as above e.g.
 
-or a short form as follows
 <pre>
 resource flights {
 	type: collection
